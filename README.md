@@ -1,34 +1,28 @@
 # asdf-skill-audit-mcp
 
-[asdf](https://asdf-vm.com/) (and [mise](https://mise.jdx.dev/)) plugin for
-[`skill-audit-mcp`](https://github.com/eltociear/skill-audit-mcp) — an MCP
-server + CLI that audits MCP servers for supply-chain attacks.
-
-## Install
+[asdf](https://asdf-vm.com/) and [mise](https://mise.jdx.dev/) plugin for
+[skill-audit](https://github.com/eltociear/skill-audit-mcp), which checks agent skills, plugins and
+MCP servers for malicious code before you install them.
 
 ```bash
+# asdf
 asdf plugin add skill-audit-mcp https://github.com/eltociear/asdf-skill-audit-mcp.git
 asdf install skill-audit-mcp latest
-asdf global  skill-audit-mcp latest
-```
 
-mise:
-
-```bash
+# mise
 mise use --global asdf:eltociear/asdf-skill-audit-mcp@latest
 ```
 
-## Dependencies
+Then:
 
-- `bash`, `curl`, `tar`, `git`
-- `python3` (the upstream scanner is Python 3.11+, stdlib-only)
+```bash
+skill-audit-mcp --github owner/repo   # check a skill before installing it
+skill-audit-mcp --installed           # check what is already on this machine
+skill-audit-mcp                       # no arguments: run as an MCP server on stdio
+```
 
-## Why
-
-Most MCP users today install via `pip install` or `npx` or `brew install`.
-asdf/mise users want pinned, project-local versions managed alongside
-node/python/ruby/etc. This plugin gives them parity.
+Needs `bash`, `curl`, `tar`, `git` and Python 3.8 or later.
 
 ## License
 
-[CC0](LICENSE).
+[CC0](LICENSE)

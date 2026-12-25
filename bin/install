@@ -24,7 +24,11 @@ mkdir -p "${ASDF_INSTALL_PATH}/bin"
 cat > "${ASDF_INSTALL_PATH}/bin/skill-audit-mcp" <<'WRAPPER'
 #!/usr/bin/env bash
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python3 "${HERE}/../server.py" "$@"
+# With arguments this is the scanner. Without any it is the MCP server on stdio.
+if [[ $# -gt 0 ]]; then
+  exec python3 "${HERE}/../cli.py" "$@"
+fi
+exec python3 "${HERE}/../server.py"
 WRAPPER
 chmod +x "${ASDF_INSTALL_PATH}/bin/skill-audit-mcp"
 
